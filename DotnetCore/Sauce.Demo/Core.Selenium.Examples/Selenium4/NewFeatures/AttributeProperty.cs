@@ -20,6 +20,8 @@ namespace Core.Selenium.Examples.Selenium4.NewFeatures
             var browserOptions = new ChromeOptions();
             browserOptions.PlatformName = "Windows 10";
             browserOptions.BrowserVersion = "latest";
+            // The watir.com test pages only work over http; stop Chrome from upgrading them to https.
+            browserOptions.AddArgument("--disable-features=HttpsUpgrades,HttpsFirstBalancedModeAutoEnable");
 
             var sauceOptions = new Dictionary<string, object>();
             sauceOptions.Add("name", TestContext.TestName);
